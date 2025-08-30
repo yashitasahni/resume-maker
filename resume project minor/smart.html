@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Resume Builder - Smart Suggestions</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <nav class="navbar">
+    <div class="logo">ResumeBuilder</div>
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      
+      <li><a href="builder.html">Builder</a></li>
+      <li><a href="tips.html">Tips</a></li>
+      <li><a href="smart.html" class="active">Guide</a></li>
+      <li><a href="about.html">About</a></li>
+    </ul>
+  </nav>
+  <main class="smart-section fade-in">
+    <h1 class="page-title">🎯 Smart Career Suggestions</h1>
+    <p class="tips-subtitle">Pick your role to see the best template, skills to highlight, and tailored tips.</p>
+
+    <div class="smart-controls">
+      <select id="role-select" class="smart-select" onchange="showSuggestions()">
+        <option value="">— Choose a role —</option>
+        <option value="developer">Software Developer</option>
+        <option value="designer">UI/UX Designer</option>
+        <option value="analyst">Data Analyst</option>
+        <option value="teacher">Teacher</option>
+        <option value="pm">Product Manager</option>
+        <option value="marketer">Digital Marketer</option>
+      </select>
+    </div>
+
+    <div id="suggestion-box" class="suggestion-card hidden"></div>
+  </main>
+
+ 
+
+  <script src="script.js"></script>
+</body>
+</html>

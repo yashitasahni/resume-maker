@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Resume Builder</title>
+  <link rel="stylesheet" href="style.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+</head>
+<body>
+  <nav class="navbar">
+    <div class="logo">ResumeBuilder</div>
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+     
+      <li><a href="builder.html">Builder</a></li>
+      <li><a href="tips.html">Tips</a></li>
+      <li><a href="smart.html" class="active">Guide</a></li>
+      <li><a href="about.html">About</a></li>
+    </ul>
+  </nav>
+
+  <main class="container fade-in">
+    <!-- Form Section -->
+    <div class="form-card slide-up">
+      <h2>Create Your Resume</h2>
+
+      <label>Template:</label>
+      <select id="template-select" onchange="changeTemplate(this.value)">
+        <option value="classic">Classic</option>
+        <option value="modern">Modern</option>
+        <option value="bold">Bold</option>
+        <option value="elegant">Elegant</option>
+        <option value="creative">Creative</option>
+        <option value="tech">Tech</option>
+        <option value="minimalist">Minimalist</option>
+      </select>
+
+      <input id="name" placeholder="Full Name" />
+      <input id="email" placeholder="Email" />
+      <textarea id="summary" placeholder="Summary"></textarea>
+
+      <!-- 📸 Profile Photo Upload -->
+      <label for="profile">Upload Profile Photo</label>
+      <input type="file" id="profile" accept="image/*" onchange="uploadImage()" />
+
+      <!-- 🖼️ Certificate Upload Section -->
+      <label>Certificate Summary:</label>
+      <textarea id="cert-summary" placeholder="e.g. Python Bootcamp, ML Certificate..."></textarea>
+
+      <label>Upload Certificate Images:</label>
+      <input type="file" id="certificates" multiple onchange="previewCertificates()" />
+
+      <div id="certificate-preview" class="certificate-gallery-horizontal"></div>
+
+      <textarea id="experience" placeholder="Experience"></textarea>
+      <textarea id="education" placeholder="Education"></textarea>
+      <textarea id="skills" placeholder="Skills (comma separated)"></textarea>
+
+      <div class="button-group">
+        <button onclick="saveResume()">💾 Save</button>
+        <button onclick="downloadPDF()">⬇️ Download PDF</button>
+      </div>
+    </div>
+
+    <!-- Preview Section -->
+    <section id="preview" class="preview-box classic scale-in">
+      <img id="profile-pic" class="profile-image" alt="Profile Photo" />
+      <h2 id="preview-name">Your Name</h2>
+      <p id="preview-email">your@email.com</p>
+
+      <div class="section">
+        <div class="section-title">🧾 Summary</div>
+        <p id="preview-summary">...</p>
+      </div>
+
+      <div class="section">
+        <div class="section-title">📜 Certificates</div>
+        <p id="preview-cert-summary"></p> 
+        <div id="preview-certs" class="cert-gallery"></div> 
+      </div>
+
+      <div class="section">
+        <div class="section-title">💼 Experience</div>
+        <p id="preview-exp"></p>
+      </div>
+
+      <div class="section">
+        <div class="section-title">🎓 Education</div>
+        <p id="preview-edu"></p>
+      </div>
+
+      <div class="section">
+        <div class="section-title">🛠️ Skills</div>
+        <p id="preview-skills"></p>
+      </div>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>

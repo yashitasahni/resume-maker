@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Resume Builder - Cover Letter</title>
+  <link rel="stylesheet" href="style.css" />
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+
+</head>
+<body>
+  <!-- Navbar -->
+  <nav class="navbar">
+    <div class="logo">ResumeBuilder</div>
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+  
+      <li><a href="builder.html">Builder</a></li>
+      <li><a href="tips.html">Tips</a></li>
+      <li><a href="smart.html">Guide</a></li>
+      <li><a href="cover.html" class="active">Cover Letter</a></li>
+      <li><a href="about.html">About</a></li>
+    </ul>
+  </nav>
+
+  <main class="cover-section fade-in">
+    <h1 class="page-title">✍️ Cover Letter Generator</h1>
+    <p class="tips-subtitle">Customize your cover letter draft and download it instantly.</p>
+
+    <!-- Editor Section -->
+    <div class="cover-editor">
+      <label for="cover-input">✏️ Edit Your Cover Letter:</label>
+      <textarea id="cover-input" rows="12" placeholder="Start typing or use Smart Suggestions..."></textarea>
+    </div>
+
+    <!-- Preview Section (this will be exported to PDF) -->
+    <div id="cover-letter-box" class="cover-card">
+      <h2 id="cover-role">[Role Name]</h2>
+      <p id="cover-text">Your cover letter will appear here...</p>
+      <div class="smart-actions">
+       <button class="btn" onclick="downloadWithJsPDF()">⬇️ Download Cover Letter</button>
+
+      </div>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <p>&copy; 2025 Resume Builder | Designed with ❤️</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
